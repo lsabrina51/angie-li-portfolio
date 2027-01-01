@@ -1,23 +1,29 @@
-import { useState } from 'react'
+import InfoBanner from '../components/InfoBanner'
+import { useLayoutEffect, useState } from 'react'
 import Lightbox from '../components/Lightbox'
 import { useParams } from 'react-router'
 import NavBar from '../components/NavBar'
 import sizes from '../assets/album-sizes.json'
-import galleries from '../assets/albums_key.json'
+import { formatAlbumTitle } from '../formatAlbumTitle'
+import { images } from '../albumImages'
 
-const images = import.meta.glob('../assets/albums/*/*.{jpg,png}', {
-    eager: true,
-    import: 'default',
-})
+const notes = {
+    "hannaha-photoshoot": "After many encounters and memories. It was so much fun to get to know you :)",
+    "helen-grad-photos": "To my wonderful Best Friend, Happy Graduation!",
+    "megan-japan": "Ah, how I love to be in Japan again!"
+}
 
 function AlbumView() {
     const [selectedPhoto, setSelectedPhoto] = useState(null)
     const { albumId } = useParams()
-    const title = Object.values(galleries).flat()
-        .find(album => album.albumId === albumId)?.title ?? albumId
+    const title = formatAlbumTitle(albumId)
+
+    useLayoutEffect(() => {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+    }, [albumId])
 
     const albumImages = Object.entries(images)
-        .filter(([path]) => path.startsWith(`../assets/albums/${albumId}/`))
+        .filter(([path]) => path.startsWith(`./assets/albums/${albumId}/`))
         .sort(([a], [b]) => {
             const coverFirst = Number(b.endsWith('/cover_photo.jpg')) - Number(a.endsWith('/cover_photo.jpg'))
             return coverFirst || a.localeCompare(b, 'en', { numeric: true })
@@ -26,12 +32,13 @@ function AlbumView() {
     return (
         <div className="[--header:76px] pt-(--header)">
             <NavBar />
-            <main className="mx-auto flex w-[80vw] flex-wrap items-start gap-[5px]">
+            <InfoBanner albumTitle={title} note={notes[albumId]} />
+            <main className="flex flex-wrap items-start gap-[5px]">
                 {albumImages.length === 0 && (
                     <p className="w-full py-16 text-center">No photos found for this album.</p>
                 )}
                 {albumImages.map(([path, url], index) => {
-                    const key = path.replace('../assets/albums/', '')
+                    const key = path.replace('./assets/albums/', '')
                     const [width, height] = sizes[key] ?? []
                     const ratio = width && height ? width / height : 1
 
