@@ -7,17 +7,13 @@ const covers = import.meta.glob('../assets/albums/*/cover_photo.jpg', {
 function AlbumCover({albumId, albumTitle}) {
     const cover = covers[`../assets/albums/${albumId}/cover_photo.jpg`]
 
+    console.log(cover)
+    console.log(albumId,albumTitle)
     return (
-    <div class = "album-cover-container" >
-        <Link to={`/albums/${albumId}`}>
-            <div class = "album-cover-image-container">
-                {cover && <img src={cover} alt="" style={{ maxWidth: '100%' }} />}
-            </div>
-            <div class ="album-cover-text-container">
-                <p>{albumTitle}</p>
-            </div>
+        <Link className="album-cover" to={`/albums/${albumId}`}>
+            {cover && <img src={cover} loading="lazy" alt="" />}
+            <span>{albumTitle}</span>
         </Link>
-    </div>
     )
 }
 
