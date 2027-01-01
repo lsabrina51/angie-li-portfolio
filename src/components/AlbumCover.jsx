@@ -11,7 +11,7 @@ function AlbumCover({albumId, albumTitle}) {
     console.log(albumId,albumTitle)
     return (
         <Link className="album-cover" to={`/albums/${albumId}`}>
-            {cover && <img src={cover} loading="lazy" alt="" />}
+            {cover && <img src={cover} loading="lazy" alt={albumTitle} />}
             <span>{albumTitle}</span>
         </Link>
     )
