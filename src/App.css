@@ -1,4 +1,4 @@
-.works-view-container {
+.works-view-container, .contact-page {
   --header: 76px;
   padding-top: var(--header);
 }
@@ -226,4 +226,56 @@
 @media (max-width: 600px) {
   .welcome-intro h1 { font-size: 29px; line-height: 1.1; }
   .welcome-intro p { font-size: 16px; line-height: 1.4; }
+}
+
+.contact-content {
+  width: min(90%, 640px);
+  min-height: 75svh;
+  margin-inline: auto;
+  padding-block: 48px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+}
+
+.contact-content h1 {
+  font-size: clamp(32px, 6vw, 60px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.contact-links {
+  display: grid;
+  width: min(100%, 420px);
+  margin: 36px auto 0;
+  gap: 18px;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 24px;
+  border-radius: 100px;
+  background: #012b55;
+  color: white;
+  font-weight: 700;
+}
+
+.contact-links img {
+  width: 36px;
+  height: 36px;
+  margin-inline: -8px;
+  filter: brightness(0) invert(1);
+}
+
+.contact-links a:is(:hover, :focus-visible) {
+  background: rgb(1 43 85 / 80%);
+}
+
+.contact-links a:focus-visible {
+  outline: 2px solid #012b55;
+  outline-offset: 4px;
 }
