@@ -35,3 +35,22 @@ Add **only your folder name** on a new line, keeping the quotes and comma. It sh
 Leave the other albums in place. You can move your line up or down to change the order. Save the file when you’re done.
 
 For **Grad Photos** or **Senior Photos**, add the same line under `'grad-photos': [` or `'senior-photoshoot': [` instead. To show the album on both that page and **Work**, add the line to both lists.
+
+## 3. Check the website size without publishing (If you really want to check or you're getting an error)
+
+1. Open the portfolio folder in VS Code.
+2. Click **Terminal → New Terminal**.
+3. Type `npm run build` and press **Enter**.
+4. Wait for the photos to finish compressing. This may take about 40 seconds.
+5. Look for **Website size** in the terminal. For example, `Website size: 254.08 MB / 1000 MB` means you’ve used about a quarter of the available space.
+
+**This check won’t publish the site or change your original photos.** It also runs automatically whenever you publish.
+
+| Website size | What to do |
+| --- | --- |
+| Under 800 MB | You have plenty of room. |
+| 800 to under 950 MB | You can still publish. Start checking for duplicate photos. |
+| 950 to 1000 MB | You can still publish, but you have 50 MB or less left. |
+| Over 1000 MB | Publishing stops. Your live site stays as it was. |
+
+If publishing stops, keep your originals somewhere safe outside the website folder. Remove any duplicate photos from the albums or replace large photos with smaller copies using the same filenames. Then try publishing again.

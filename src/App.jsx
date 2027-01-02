@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { HashRouter, Route, Routes } from 'react-router'
 import './App.css'
 
 
@@ -13,7 +13,7 @@ import WorksView from './views/WorksView'
 function App() {
 
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <HashRouter>
     <Routes>
       <Route path="/" element={<WorksView/>} />
       <Route path="/welcome-page"  element={<WelcomePageView/>} />
@@ -22,7 +22,7 @@ function App() {
       <Route path="/contact" element={<ContactView/>}/> 
       <Route path="/albums/:albumId" element={<AlbumView/>}/>
     </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

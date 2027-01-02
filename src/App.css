@@ -60,14 +60,14 @@
   line-height: 28px;
 }
 
-.info-banner-container a {
+.info-banner-container button {
   position: absolute;
   bottom: 45px;
   width: 60px;
   height: 40px;
 }
 
-.info-banner-container a::after {
+.info-banner-container button::after {
   content: "";
   display: block;
   margin: auto;
